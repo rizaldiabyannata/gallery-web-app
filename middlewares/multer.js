@@ -1,14 +1,14 @@
-const multer = require("multer");
-const path = require("path");
+import multer, { diskStorage, MulterError } from "multer";
+import { extname } from "path";
 
 // Konfigurasi penyimpanan file
-const storage = multer.diskStorage({
+const storage = diskStorage({
   destination: (req, file, cb) => {
     cb(null, "frontend/public/images");
   },
   filename: (req, file, cb) => {
     const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
-    cb(null, uniqueSuffix + path.extname(file.originalname));
+    cb(null, uniqueSuffix + extname(file.originalname));
   },
 });
 
@@ -34,7 +34,7 @@ const upload = multer({
 // Middleware untuk menangani error Multer
 const uploadMiddleware = (req, res, next) => {
   upload.single("image")(req, res, (err) => {
-    if (err instanceof multer.MulterError) {
+    if (err instanceof MulterError) {
       if (err.code === "LIMIT_FILE_SIZE") {
         return res
           .status(400)
@@ -48,4 +48,4 @@ const uploadMiddleware = (req, res, next) => {
   });
 };
 
-module.exports = uploadMiddleware;
+export default uploadMiddleware;

@@ -1,6 +1,6 @@
-const mongoose = require("mongoose");
+import { Schema, model } from "mongoose";
 
-const ImageSchema = new mongoose.Schema(
+const ImageSchema = new Schema(
   {
     title: {
       type: String,
@@ -52,10 +52,10 @@ const ImageSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, // Otomatis menambahkan `createdAt` dan `updatedAt`
+    timestamps: true,
   }
 );
 
-const Image = mongoose.model("Image", ImageSchema);
+const Image = model("Image", ImageSchema);
 
-module.exports = Image;
+export default Image;

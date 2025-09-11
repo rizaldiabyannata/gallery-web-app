@@ -1,12 +1,12 @@
-const express = require("express");
-const cors = require("cors");
-const multer = require("multer");
-const dotenv = require("dotenv");
-const connectDB = require("./config/db");
-const router = require("./routes/index");
+import express, { json, urlencoded } from "express";
+import cors from "cors";
+import multer from "multer";
+import { config } from "dotenv";
+import connectDB from "./config/db.js";
+import router from "./routes/index.js";
 
 // Konfigurasi dotenv
-dotenv.config();
+config();
 
 // Koneksi ke database
 connectDB();
@@ -22,8 +22,8 @@ app.use(
     maxAge: 3600, // 1 hour
   })
 );
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(json());
+app.use(urlencoded({ extended: true }));
 
 // Konfigurasi multer untuk upload file
 const upload = multer({ dest: "uploads/" });

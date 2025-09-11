@@ -1,6 +1,6 @@
-const Image = require("../models/imageModel");
-const { exiftool } = require("exiftool-vendored");
-const fs = require("fs");
+import Image from "../models/imageModel.js";
+import { exiftool } from "exiftool-vendored";
+import { existsSync, unlinkSync } from "fs";
 
 // GET: Mendapatkan semua data gambar
 const getAllImages = async (req, res) => {
@@ -36,8 +36,8 @@ const createImage = async (req, res) => {
 
     // Validasi input
     if (!title || !author) {
-      if (req.file && fs.existsSync(image)) {
-        fs.unlinkSync(image);
+      if (req.file && existsSync(image)) {
+        unlinkSync(image);
       }
       return res.status(400).json({
         message: "Title and Author are required",
@@ -69,8 +69,8 @@ const createImage = async (req, res) => {
 
     res.status(201).json(newImage);
   } catch (error) {
-    if (req.file && fs.existsSync(req.file.path)) {
-      fs.unlinkSync(req.file.path);
+    if (req.file && existsSync(req.file.path)) {
+      unlinkSync(req.file.path);
     }
     res.status(500).json({ message: error.message });
   }
@@ -83,8 +83,8 @@ const updateImage = async (req, res) => {
     const { title, author } = req.body;
 
     if (!title || !author) {
-      if (req.file && fs.existsSync(req.file.path)) {
-        fs.unlinkSync(req.file.path);
+      if (req.file && existsSync(req.file.path)) {
+        unlinkSync(req.file.path);
       }
       return res.status(400).json({
         message: "Title and Author are required for updating",
@@ -93,8 +93,8 @@ const updateImage = async (req, res) => {
 
     const imageToUpdate = await Image.findById(id);
     if (!imageToUpdate) {
-      if (req.file && fs.existsSync(req.file.path)) {
-        fs.unlinkSync(req.file.path);
+      if (req.file && existsSync(req.file.path)) {
+        unlinkSync(req.file.path);
       }
       return res.status(404).json({ message: "Image not found" });
     }
@@ -102,8 +102,8 @@ const updateImage = async (req, res) => {
     const updatedFields = { title, author };
 
     if (req.file) {
-      if (fs.existsSync(imageToUpdate.image)) {
-        fs.unlinkSync(imageToUpdate.image);
+      if (existsSync(imageToUpdate.image)) {
+        unlinkSync(imageToUpdate.image);
       }
 
       updatedFields.image = req.file.path;
@@ -127,8 +127,8 @@ const updateImage = async (req, res) => {
 
     res.status(200).json(updatedImage);
   } catch (error) {
-    if (req.file && fs.existsSync(req.file.path)) {
-      fs.unlinkSync(req.file.path);
+    if (req.file && existsSync(req.file.path)) {
+      unlinkSync(req.file.path);
     }
     res.status(500).json({ message: error.message });
   }
@@ -169,8 +169,8 @@ const deleteAllImages = async (req, res) => {
 
     // Hapus semua file gambar dari server
     images.forEach((image) => {
-      if (image.image && fs.existsSync(image.image)) {
-        fs.unlinkSync(image.image);
+      if (image.image && existsSync(image.image)) {
+        unlinkSync(image.image);
       }
     });
 
@@ -183,7 +183,7 @@ const deleteAllImages = async (req, res) => {
   }
 };
 
-module.exports = {
+export default {
   getAllImages,
   getImageById,
   createImage,

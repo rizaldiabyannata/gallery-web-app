@@ -1,5 +1,6 @@
-const express = require("express");
-const router = express.Router();
+import { Router } from "express";
+const router = Router();
+import imageController from "../controllers/imageController.js";
 const {
   getAllImages,
   createImage,
@@ -7,8 +8,8 @@ const {
   deleteImage,
   getImageById,
   deleteAllImages,
-} = require("../controllers/imageController");
-const upload = require("../middlewares/multer");
+} = imageController;
+import upload from "../middlewares/multer.js";
 
 // GET: Mendapatkan semua gambar
 router.get("/", getAllImages);
@@ -28,4 +29,4 @@ router.delete("/:id", deleteImage);
 // DELETE: Menghapus semua gambar
 router.delete("/", deleteAllImages);
 
-module.exports = router;
+export default router;

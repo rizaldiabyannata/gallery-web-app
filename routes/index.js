@@ -1,6 +1,6 @@
-const express = require("express");
-const router = express.Router();
-const imageRoutes = require("./imageRoutes");
+import { Router } from "express";
+const router = Router();
+import imageRoutes from "./imageRoutes.js";
 
 router.use("/image", imageRoutes);
 // Rute GET
@@ -14,4 +14,4 @@ router.post("/", (req, res) => {
   res.json({ message: `Hello, ${name}!` });
 });
 
-module.exports = router;
+export default router;
