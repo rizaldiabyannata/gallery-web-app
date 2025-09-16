@@ -37,6 +37,10 @@ app.post("/upload", upload.single("file"), (req, res) => {
 // Rute contoh
 app.use("/api", router);
 
+// Error handling middleware
+import errorHandler from "./middlewares/errorHandler.js";
+app.use(errorHandler);
+
 // Jalankan server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
